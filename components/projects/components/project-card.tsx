@@ -1,5 +1,3 @@
-// app/components/projects/components/project-card.tsx
-
 "use client";
 
 import React from "react";
@@ -33,9 +31,9 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
   const templateBadge = TEMPLATE_LABELS[project.template];
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface transition duration-200 hover:-translate-y-1 hover:border-secondary hover:shadow-lg">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] shadow-sm transition duration-200 hover:-translate-y-1 hover:border-[#2A7F82] hover:shadow-md">
       {/* Media / Visual Header */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border bg-muted">
+      <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[#E2E8F0] bg-[#F7FAFA]">
         {hasCoverImage && project.coverImage ? (
           <Image
             src={project.coverImage.src}
@@ -47,20 +45,20 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
         ) : (
           <div className="bg-brand-grid flex h-full w-full flex-col justify-between p-5">
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground shadow-xs">
+              <span className="inline-flex items-center rounded-full bg-[#177E89] px-3 py-1 text-xs font-semibold text-[#FFFFFF] shadow-xs">
                 {project.category}
               </span>
-              <span className="rounded-full border border-border bg-background/90 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">
+              <span className="rounded-full border border-[#E2E8F0] bg-[#FFFFFF]/90 px-2.5 py-0.5 text-[11px] font-medium text-[#2A7F82]">
                 {templateBadge}
               </span>
             </div>
 
             <div className="space-y-1">
-              <p className="font-heading text-lg font-bold leading-snug text-surface-foreground line-clamp-2">
+              <p className="font-heading text-lg font-bold leading-snug text-[#1F2937] line-clamp-2">
                 {project.title}
               </p>
               {project.template === "detailed" && (
-                <p className="text-xs font-medium text-secondary line-clamp-1">
+                <p className="text-xs font-medium text-[#2A7F82] line-clamp-1">
                   {project.subtitle}
                 </p>
               )}
@@ -71,7 +69,7 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
         {/* Overlay Category Badge when Cover Image IS present */}
         {hasCoverImage && (
           <div className="absolute left-3.5 top-3.5 flex flex-wrap items-center gap-1.5">
-            <span className="inline-flex items-center rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground shadow-sm">
+            <span className="inline-flex items-center rounded-full bg-[#177E89] px-3 py-1 text-xs font-semibold text-[#FFFFFF] shadow-sm">
               {project.category}
             </span>
           </div>
@@ -82,12 +80,12 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
       <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
         <div className="space-y-2.5">
           {hasCoverImage && (
-            <p className="text-xs font-semibold uppercase tracking-wider text-secondary">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#2A7F82]">
               {templateBadge}
             </p>
           )}
 
-          <h3 className="font-heading text-xl font-bold leading-snug text-surface-foreground transition-colors group-hover:text-secondary">
+          <h3 className="font-heading text-xl font-bold leading-snug text-[#1F2937] transition-colors group-hover:text-[#177E89]">
             {/* Full-card accessible click/keyboard target */}
             <button
               type="button"
@@ -98,19 +96,19 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
             </button>
           </h3>
 
-          <p className="text-sm leading-relaxed text-muted-foreground line-clamp-3">
+          <p className="text-sm leading-relaxed text-[#64748B] line-clamp-3">
             {project.summary}
           </p>
         </div>
 
         {/* Footer: Tech Tags + Read More Action */}
-        <div className="mt-5 space-y-4 pt-3 border-t border-border/70">
+        <div className="mt-5 space-y-4 border-t border-[#E2E8F0]/80 pt-3">
           {previewTech.length > 0 && (
             <div className="flex flex-wrap gap-1.5">
               {previewTech.map((tech, idx) => (
                 <span
                   key={idx}
-                  className="rounded-md border border-border bg-background px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground"
+                  className="rounded-md border border-[#E6F3F3] bg-[#F7FAFA] px-2.5 py-0.5 text-[11px] font-medium text-[#2A7F82]"
                 >
                   {tech}
                 </span>
@@ -119,7 +117,7 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
           )}
 
           <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-secondary transition-transform group-hover:translate-x-0.5">
+            <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#177E89] transition-transform group-hover:translate-x-0.5">
               <span>Read More</span>
               <span aria-hidden="true">→</span>
             </span>

@@ -1,5 +1,3 @@
-// app/components/projects/projects.tsx
-
 "use client";
 
 import React, { useMemo, useState } from "react";
@@ -31,21 +29,21 @@ export default function Projects() {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="w-full py-16 sm:py-20 lg:py-24"
+      className="w-full bg-[#167C80] py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-2xl space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-widest text-secondary">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#E6F3F3]">
             Featured Work
           </p>
           <h2
             id="projects-heading"
-            className="font-heading text-3xl font-bold text-foreground sm:text-4xl"
+            className="font-heading text-3xl font-bold text-[#FFFFFF] sm:text-4xl"
           >
             Projects &amp; Automation Systems
           </h2>
-          <p className="text-base leading-relaxed text-muted-foreground">
+          <p className="text-base leading-relaxed text-[#E6F3F3]">
             Explore full-stack web applications, SaaS platforms, and AI-driven
             workflow automations built to solve real operational bottlenecks.
           </p>
@@ -56,7 +54,7 @@ export default function Projects() {
           <div
             role="tablist"
             aria-label="Filter projects by category"
-            className="mt-8 flex flex-wrap items-center gap-2"
+            className="mt-8 flex flex-wrap items-center gap-2.5"
           >
             {categories.map((category) => {
               const isSelected = activeCategory === category;
@@ -67,10 +65,10 @@ export default function Projects() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActiveCategory(category)}
-                  className={`rounded-full px-4 py-1.5 text-sm font-semibold transition ${
+                  className={`rounded-full px-4 py-1.5 text-sm font-semibold transition duration-200 ${
                     isSelected
-                      ? "bg-secondary text-secondary-foreground shadow-xs"
-                      : "border border-border bg-surface text-surface-foreground hover:border-secondary hover:text-secondary"
+                      ? "bg-[#FFFFFF] text-[#167C80] shadow-xs"
+                      : "border border-[#E6F3F3]/40 bg-transparent text-[#FFFFFF] hover:border-[#FFFFFF] hover:bg-[#FFFFFF]/15"
                   }`}
                 >
                   {category}
@@ -92,8 +90,8 @@ export default function Projects() {
             ))}
           </div>
         ) : (
-          <div className="mt-10 rounded-2xl border border-border bg-surface p-8 text-center">
-            <p className="text-sm text-muted-foreground">
+          <div className="mt-10 rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] p-8 text-center shadow-sm">
+            <p className="text-sm text-[#64748B]">
               No projects found in this category yet.
             </p>
           </div>

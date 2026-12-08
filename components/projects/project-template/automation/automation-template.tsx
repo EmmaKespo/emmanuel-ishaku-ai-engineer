@@ -1,5 +1,3 @@
-// app/components/projects/project-template/automation/automation-template.tsx
-
 import React from "react";
 import { AutomationProject } from "../../types/project";
 import {
@@ -14,49 +12,49 @@ interface AutomationTemplateProps {
 
 export function AutomationTemplate({ project }: AutomationTemplateProps) {
   return (
-    <article className="space-y-8 text-foreground">
+    <article className="space-y-8 text-[#1F2937]">
       {/* 1. Project Category & 2. Project Title */}
-      <header className="space-y-3 border-b border-border pb-6">
+      <header className="space-y-3 border-b border-[#E2E8F0] pb-6">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center rounded-full bg-primary/12 px-3 py-1 text-xs font-semibold tracking-wide text-primary">
+          <span className="inline-flex items-center rounded-full bg-[#177E89] px-3 py-1 text-xs font-semibold tracking-wide text-[#FFFFFF]">
             {project.category}
           </span>
-          <span className="inline-flex items-center rounded-full border border-border bg-surface px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
+          <span className="inline-flex items-center rounded-full border border-[#E2E8F0] bg-[#F7FAFA] px-2.5 py-0.5 text-xs font-medium text-[#2A7F82]">
             AI Workflow &amp; Automation
           </span>
         </div>
 
-        <h2 className="font-heading text-2xl font-bold text-foreground sm:text-3xl">
+        <h2 className="font-heading text-2xl font-bold text-[#1F2937] sm:text-3xl">
           {project.title}
         </h2>
       </header>
 
       {/* 3. Project Introduction */}
       <section className="space-y-2.5">
-        <h3 className="font-heading text-lg font-semibold text-surface-foreground">
+        <h3 className="font-heading text-lg font-semibold text-[#1F2937]">
           Introduction
         </h3>
-        <p className="leading-relaxed text-muted-foreground">
+        <p className="leading-relaxed text-[#64748B]">
           {project.introduction}
         </p>
       </section>
 
       {/* 4. The Problem & 5. The Solution */}
       <div className="grid gap-5 md:grid-cols-2">
-        <section className="rounded-xl border border-border bg-surface p-5 space-y-2.5">
-          <h3 className="font-heading text-lg font-semibold text-surface-foreground">
+        <section className="space-y-2.5 rounded-xl border border-[#E2E8F0] bg-[#F7FAFA] p-5">
+          <h3 className="font-heading text-lg font-semibold text-[#1F2937]">
             The Problem
           </h3>
-          <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+          <p className="text-sm leading-relaxed text-[#64748B] sm:text-base">
             {project.problem}
           </p>
         </section>
 
-        <section className="card-tertiary rounded-xl p-5 space-y-2.5">
-          <h3 className="font-heading text-lg font-semibold text-surface-foreground">
+        <section className="space-y-2.5 rounded-xl border border-[#177E89]/25 bg-[#E6F3F3]/60 p-5">
+          <h3 className="font-heading text-lg font-semibold text-[#1F2937]">
             The Solution
           </h3>
-          <p className="text-sm leading-relaxed text-foreground/90 sm:text-base">
+          <p className="text-sm leading-relaxed text-[#1F2937]/90 sm:text-base">
             {project.solution}
           </p>
         </section>
@@ -65,18 +63,18 @@ export function AutomationTemplate({ project }: AutomationTemplateProps) {
       {/* 6. Workflow Architecture (Visual Node Flow + Optional Diagram/Screenshots) */}
       <section className="space-y-4">
         <div className="space-y-1.5">
-          <h3 className="font-heading text-lg font-semibold text-surface-foreground">
+          <h3 className="font-heading text-lg font-semibold text-[#1F2937]">
             Workflow Architecture
           </h3>
           {project.workflowArchitecture.overview && (
-            <p className="text-sm leading-relaxed text-muted-foreground">
+            <p className="text-sm leading-relaxed text-[#64748B]">
               {project.workflowArchitecture.overview}
             </p>
           )}
         </div>
 
         {/* Visual Node-by-Node Workflow Flow */}
-        <div className="bg-brand-grid rounded-2xl border border-border p-4 sm:p-6">
+        <div className="bg-brand-grid rounded-2xl border border-[#E2E8F0] bg-[#F7FAFA] p-4 sm:p-6">
           <ol className="mx-auto flex max-w-2xl flex-col items-center">
             {project.workflowArchitecture.steps.map((node, index) => {
               const isLast =
@@ -87,40 +85,40 @@ export function AutomationTemplate({ project }: AutomationTemplateProps) {
                   key={`${node.step}-${index}`}
                   className="flex w-full flex-col items-center"
                 >
-                  <div className="w-full rounded-xl border border-border bg-background p-4 shadow-sm">
+                  <div className="w-full rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-4 shadow-xs">
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-2.5">
-                        <span className="font-display inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-primary text-xs font-bold text-primary-foreground">
+                        <span className="font-display inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#167C80] text-xs font-bold text-[#FFFFFF]">
                           {index + 1}
                         </span>
-                        <h4 className="font-heading text-base font-bold text-foreground">
+                        <h4 className="font-heading text-base font-bold text-[#1F2937]">
                           {node.step}
                         </h4>
                       </div>
                       {node.branches && (
-                        <span className="rounded-md bg-secondary/12 px-2 py-0.5 text-[11px] font-semibold text-secondary">
+                        <span className="rounded-md bg-[#E6F3F3] px-2 py-0.5 text-[11px] font-semibold text-[#2A7F82]">
                           Decision Node
                         </span>
                       )}
                     </div>
 
                     {node.description && (
-                      <p className="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                      <p className="mt-2 text-xs leading-relaxed text-[#64748B] sm:text-sm">
                         {node.description}
                       </p>
                     )}
 
                     {/* Attached AI Agent Tools */}
                     {node.tools && node.tools.length > 0 && (
-                      <div className="mt-3 rounded-lg border border-border bg-surface p-3">
-                        <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                      <div className="mt-3 rounded-lg border border-[#E2E8F0] bg-[#F7FAFA] p-3">
+                        <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
                           Connected Tools &amp; Sub-Nodes
                         </p>
                         <div className="flex flex-wrap gap-1.5">
                           {node.tools.map((tool, toolIdx) => (
                             <span
                               key={toolIdx}
-                              className="rounded-md border border-tertiary/30 bg-background px-2.5 py-1 text-xs font-medium text-surface-foreground"
+                              className="rounded-md border border-[#E6F3F3] bg-[#FFFFFF] px-2.5 py-1 text-xs font-medium text-[#2A7F82]"
                             >
                               {tool}
                             </span>
@@ -136,16 +134,16 @@ export function AutomationTemplate({ project }: AutomationTemplateProps) {
                           <span className="inline-block rounded bg-amber-600 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
                             YES — Escalate
                           </span>
-                          <p className="mt-1.5 text-xs font-semibold text-foreground sm:text-sm">
+                          <p className="mt-1.5 text-xs font-semibold text-[#1F2937] sm:text-sm">
                             {node.branches.yesPath}
                           </p>
                         </div>
 
-                        <div className="rounded-lg border border-primary/35 bg-primary/8 p-3">
-                          <span className="inline-block rounded bg-primary px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary-foreground">
+                        <div className="rounded-lg border border-[#177E89]/35 bg-[#E6F3F3]/70 p-3">
+                          <span className="inline-block rounded bg-[#177E89] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#FFFFFF]">
                             NO — Automated
                           </span>
-                          <p className="mt-1.5 text-xs font-semibold text-foreground sm:text-sm">
+                          <p className="mt-1.5 text-xs font-semibold text-[#1F2937] sm:text-sm">
                             {node.branches.noPath}
                           </p>
                         </div>
@@ -157,9 +155,9 @@ export function AutomationTemplate({ project }: AutomationTemplateProps) {
                   {!isLast && (
                     <div
                       aria-hidden="true"
-                      className="flex flex-col items-center py-1 text-secondary"
+                      className="flex flex-col items-center py-1 text-[#2A7F82]"
                     >
-                      <span className="h-4 w-0.5 bg-secondary/50" />
+                      <span className="h-4 w-0.5 bg-[#2A7F82]/50" />
                       <span className="text-sm leading-none">↓</span>
                     </div>
                   )}
@@ -186,10 +184,10 @@ export function AutomationTemplate({ project }: AutomationTemplateProps) {
       {/* 7. What I Built / Key Features */}
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="font-heading text-lg font-semibold text-surface-foreground">
+          <h3 className="font-heading text-lg font-semibold text-[#1F2937]">
             What I Built &amp; Key Features
           </h3>
-          <span className="rounded-full bg-primary/12 px-2.5 py-0.5 text-xs font-semibold text-primary">
+          <span className="rounded-full bg-[#E6F3F3] px-2.5 py-0.5 text-xs font-semibold text-[#177E89]">
             Completed &amp; Live in System
           </span>
         </div>
@@ -198,11 +196,11 @@ export function AutomationTemplate({ project }: AutomationTemplateProps) {
           {project.keyFeatures.map((feature, index) => (
             <li
               key={index}
-              className="flex items-start gap-2.5 rounded-lg border border-border bg-surface px-3.5 py-2.5 text-sm text-surface-foreground"
+              className="flex items-start gap-2.5 rounded-lg border border-[#E2E8F0] bg-[#F7FAFA] px-3.5 py-2.5 text-sm text-[#1F2937]"
             >
               <span
                 aria-hidden="true"
-                className="mt-0.5 font-bold text-primary"
+                className="mt-0.5 font-bold text-[#177E89]"
               >
                 ✓
               </span>
@@ -214,32 +212,31 @@ export function AutomationTemplate({ project }: AutomationTemplateProps) {
 
       {/* 8. Technologies */}
       <section className="space-y-3">
-        <h3 className="font-heading text-lg font-semibold text-surface-foreground">
+        <h3 className="font-heading text-lg font-semibold text-[#1F2937]">
           Technologies
         </h3>
         <div className="flex flex-wrap gap-2">
           {project.technologies.map((tech, index) => (
             <span
               key={index}
-              className="rounded-md border border-border bg-muted px-3 py-1 text-xs font-medium text-surface-foreground"
+              className="rounded-md border border-[#E6F3F3] bg-[#F7FAFA] px-3 py-1 text-xs font-medium text-[#2A7F82]"
             >
               {tech}
             </span>
           ))}
         </div>
       </section>
-
       {/* 9. Results / Outcomes */}
-      <section className="rounded-xl border border-primary/25 bg-primary/8 p-5 space-y-3">
-        <h3 className="font-heading text-lg font-semibold text-surface-foreground">
+      <section className="space-y-3 rounded-xl border border-[#177E89]/25 bg-[#E6F3F3]/60 p-5">
+        <h3 className="font-heading text-lg font-semibold text-[#1F2937]">
           Results &amp; Outcomes
         </h3>
-        <ul className="space-y-2 text-sm text-foreground/90 sm:text-base">
+        <ul className="space-y-2 text-sm text-[#1F2937]/90 sm:text-base">
           {project.results.map((result, index) => (
             <li key={index} className="flex items-start gap-2.5">
               <span
                 aria-hidden="true"
-                className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-primary"
+                className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#167C80]"
               />
               <span>{result}</span>
             </li>
@@ -249,17 +246,17 @@ export function AutomationTemplate({ project }: AutomationTemplateProps) {
 
       {/* 10. Improvements / Future Enhancements (Strictly separated from completed features) */}
       {project.futureEnhancements && project.futureEnhancements.length > 0 && (
-        <section className="space-y-3 rounded-2xl border border-dashed border-border bg-surface/70 p-5">
+        <section className="space-y-3 rounded-2xl border border-dashed border-[#E2E8F0] bg-[#F7FAFA] p-5">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <h3 className="font-heading text-lg font-semibold text-surface-foreground">
+              <h3 className="font-heading text-lg font-semibold text-[#1F2937]">
                 Proposed Improvements &amp; Future Enhancements
               </h3>
-              <span className="rounded-full border border-border bg-background px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+              <span className="rounded-full border border-[#E2E8F0] bg-[#FFFFFF] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-[#2A7F82]">
                 Planned Roadmap
               </span>
             </div>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-xs text-[#64748B]">
               Proposed next-phase capabilities — separate from currently implemented features.
             </p>
           </div>
@@ -268,17 +265,17 @@ export function AutomationTemplate({ project }: AutomationTemplateProps) {
             {project.futureEnhancements.map((item, index) => (
               <div
                 key={index}
-                className="rounded-xl border border-border bg-background p-4 space-y-1.5"
+                className="space-y-1.5 rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-4"
               >
                 <div className="flex items-center gap-2">
-                  <span className="font-display inline-flex h-5 w-5 shrink-0 items-center justify-center rounded bg-muted text-xs font-bold text-secondary">
+                  <span className="font-display inline-flex h-5 w-5 shrink-0 items-center justify-center rounded bg-[#E6F3F3] text-xs font-bold text-[#177E89]">
                     {index + 1}
                   </span>
-                  <h4 className="font-heading text-sm font-bold text-foreground">
+                  <h4 className="font-heading text-sm font-bold text-[#1F2937]">
                     {item.title}
                   </h4>
                 </div>
-                <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                <p className="text-xs leading-relaxed text-[#64748B] sm:text-sm">
                   {item.description}
                 </p>
               </div>
@@ -296,14 +293,14 @@ export function AutomationTemplate({ project }: AutomationTemplateProps) {
       {/* 14. Optional Testimonial */}
       {project.testimonial && (
         <section className="space-y-3">
-          <h3 className="font-heading text-lg font-semibold text-surface-foreground">
+          <h3 className="font-heading text-lg font-semibold text-[#1F2937]">
             Testimonial
           </h3>
-          <blockquote className="rounded-xl border border-border bg-surface p-5">
-            <p className="italic leading-relaxed text-foreground">
+          <blockquote className="rounded-xl border border-[#E2E8F0] bg-[#F7FAFA] p-5">
+            <p className="italic leading-relaxed text-[#1F2937]">
               &ldquo;{project.testimonial.quote}&rdquo;
             </p>
-            <footer className="mt-3 text-xs font-medium text-muted-foreground">
+            <footer className="mt-3 text-xs font-medium text-[#64748B]">
               — {project.testimonial.author}
               {project.testimonial.role && `, ${project.testimonial.role}`}
               {project.testimonial.company &&
@@ -315,3 +312,4 @@ export function AutomationTemplate({ project }: AutomationTemplateProps) {
     </article>
   );
 }
+

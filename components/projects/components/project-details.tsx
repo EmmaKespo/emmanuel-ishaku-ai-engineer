@@ -1,5 +1,3 @@
-// app/components/projects/components/project-details.tsx
-
 "use client";
 
 import React, { useEffect, useRef } from "react";
@@ -100,15 +98,15 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-t-2xl border border-border bg-background shadow-2xl sm:max-h-[88vh] sm:rounded-2xl"
+        className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-t-2xl border border-[#E2E8F0] bg-[#FFFFFF] shadow-2xl sm:max-h-[88vh] sm:rounded-2xl"
       >
         {/* Top Modal Bar with Visible Close Button */}
-        <div className="sticky top-0 z-20 flex items-center justify-between gap-4 border-b border-border bg-surface/95 px-4 py-3.5 backdrop-blur-xs sm:px-6">
+        <div className="sticky top-0 z-20 flex items-center justify-between gap-4 border-b border-[#E2E8F0] bg-[#F7FAFA]/95 px-4 py-3.5 backdrop-blur-xs sm:px-6">
           <div className="min-w-0">
-            <p className="truncate text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            <p className="truncate text-xs font-semibold uppercase tracking-wider text-[#2A7F82]">
               Project Overview
             </p>
-            <p className="truncate font-heading text-sm font-bold text-surface-foreground sm:text-base">
+            <p className="truncate font-heading text-sm font-bold text-[#1F2937] sm:text-base">
               {project.title}
             </p>
           </div>
@@ -118,7 +116,7 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
             type="button"
             onClick={onClose}
             aria-label="Close project details"
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-border bg-background px-3 py-1.5 text-sm font-semibold text-foreground transition hover:border-secondary hover:bg-secondary hover:text-secondary-foreground"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-1.5 text-sm font-semibold text-[#1F2937] transition hover:border-[#167C80] hover:bg-[#167C80] hover:text-[#FFFFFF]"
           >
             <span>Close</span>
             <span aria-hidden="true" className="text-base leading-none">
@@ -128,7 +126,7 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
         </div>
 
         {/* Scrollable Project Template Content */}
-        <div className="overflow-y-auto overscroll-contain px-4 py-6 sm:px-8 sm:py-8">
+        <div className="overflow-y-auto overscroll-contain bg-[#FFFFFF] px-4 py-6 sm:px-8 sm:py-8">
           {renderProjectTemplate(project)}
         </div>
       </div>

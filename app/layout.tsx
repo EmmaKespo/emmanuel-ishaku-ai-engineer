@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Navbar from "@/components/navbar/navbar";
 import "./globals.css"; // adjust path to match your existing Navbar
 //import Footer from "./components/footer"; // adjust path to match your existing Footer
+import Footer from "@/components/footer/footer"
 
 export const metadata: Metadata = {
   title: "BuildWithEmma | Web Development & AI Automation",
@@ -21,6 +22,7 @@ export default function RootLayout({
         <Navbar />
         {/* <Footer /> */}
         <div className="flex-1">{children}</div>
+        <Footer />
       
       </body>
     </html>
