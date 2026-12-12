@@ -1,4 +1,7 @@
 import React from "react";
+// components\projects\project-template\web-development\showcase-template.tsx
+
+
 import { ShowcaseWebProject } from "../../types/project";
 import {
   ProjectScreenshotGallery,

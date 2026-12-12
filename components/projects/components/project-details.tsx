@@ -1,3 +1,5 @@
+// components\projects\components\project-details.tsx
+
 "use client";
 
 import React, { useEffect, useRef } from "react";

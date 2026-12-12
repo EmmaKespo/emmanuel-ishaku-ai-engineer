@@ -1,7 +1,7 @@
 // app/components/projects/data/projects.ts
 
 import { Project } from "../types/project";
-
+//import Image from "next/image";
 /**
  * CENTRAL PROJECTS REGISTRY — BUILDWITHEMMA
  *
@@ -16,6 +16,127 @@ import { Project } from "../types/project";
  * 5. Save this file — cards, template routing, and modals update automatically.
  */
 export const projects: Project[] = [
+
+  {
+    id: "whatsapp-ai-sales-order-automation",
+    title: "WhatsApp AI Sales & Order Automation",
+    category: "AI Automation",
+    template: "automation",
+    summary:
+      "A 24/7 WhatsApp AI sales assistant built across three connected n8n workflows that answers product inquiries, analyzes customer photos, manages dynamic shopping carts, verifies Paystack payments via API, and automates delivery confirmations and live sales reporting.",
+    introduction:
+      "An end-to-end conversational commerce system built from three connected n8n workflows that operates entirely inside WhatsApp. Powered by Google Gemini, Twilio, Google Sheets, and Paystack, the system answers product questions, recognizes returning buyers, manages multi-item carts, generates a single verified payment link per order, and tracks fulfillment through to delivery—eliminating manual order entry and fake payment receipt risks.",
+    problem:
+      "Online sellers spend hours answering repetitive price, stock, size, and colour questions on WhatsApp while missing off-hour leads. Manually copying order details into spreadsheets leads to fulfillment errors, multi-item buyers make fragmented transfers, confirming payments via screenshots is slow and vulnerable to fake receipts, and owners lack a real-time view of paid, pending, and delivered orders.",
+    solution:
+      "Built a three-workflow n8n automation architecture that turns WhatsApp into a complete storefront. A Google Gemini AI agent answers questions from a live Google Sheets catalog, inspects product photos, maintains a persistent shopping cart per customer, and issues one Paystack payment link for the entire order. A dedicated webhook workflow verifies payments directly against Paystack's API before marking orders PAID, while an operations workflow alerts the owner, updates a live dashboard, and processes one-message WhatsApp delivery confirmations.",
+    workflowArchitecture: {
+      overview:
+        "Three interconnected n8n workflows coordinate customer sales conversations, cryptographic/API payment verification, and owner operations using Google Sheets as a live database and dashboard.",
+      steps: [
+        {
+          step: "Workflow 1: WhatsApp AI Sales Assistant (Inbound & Cart)",
+          description:
+            "Captures customer WhatsApp messages and photos via Twilio webhook, identifies returning customers by phone number, queries live catalog/photo sheets with Google Gemini, updates the customer's active cart in Google Sheets, and generates a single Paystack checkout link upon confirmation.",
+          tools: [
+            "Twilio WhatsApp API",
+            "n8n Webhook",
+            "Google Gemini (Vision & Chat)",
+            "Google Sheets (Products, Images, Orders)",
+            "Paystack API",
+          ],
+        },
+        {
+          step: "Workflow 2: Paystack Webhook Verification",
+          description:
+            "Receives Paystack payment notifications, verifies transaction reference, amount, and currency directly with Paystack's API (ignoring duplicate webhooks or unverified screenshots), and marks all line items for the order as PAID.",
+          tools: ["Paystack Webhook", "Paystack Verify API", "Google Sheets"],
+        },
+        {
+          step: "Workflow 3: Owner Ops, Alerts & Delivery Confirmation",
+          description:
+            "Sends instant WhatsApp alerts to the store owner upon verified payment, handles 'DELIVERED ORD-xxxx' messages from the owner or driver to notify the customer, updates the live revenue dashboard, sends a daily 18:00 paid-orders summary, and logs workflow errors.",
+          tools: ["Twilio WhatsApp API", "n8n Schedule Trigger", "Google Sheets Dashboard & Logs"],
+        },
+      ],
+    },
+    keyFeatures: [
+      "Live catalog Q&A (price, stock, sizes, colours, wholesale, pre-order, and store policies)",
+      "Multimodal photo and screenshot recognition for product matching (rejects payment screenshots as proof)",
+      "Dynamic WhatsApp shopping cart (add, remove, or update quantities before checkout)",
+      "Single open-order consolidation per customer with one combined Paystack payment link and single delivery fee",
+      "Direct Paystack API verification (reference, amount, currency) with duplicate webhook protection",
+      "Returning customer memory using WhatsApp number lookup and order history greeting",
+      "One-message WhatsApp delivery confirmation ('DELIVERED ORD-xxxx') by owner or driver with automatic customer thank-you",
+      "Self-updating Google Sheets live dashboard (revenue, total/paid/pending orders, units sold) and 18:00 daily owner summary",
+      "Centralized error logging tab for operational monitoring",
+    ],
+    technologies: [
+      "n8n",
+      "Google Gemini",
+      "Twilio WhatsApp API",
+      "Paystack API & Webhooks",
+      "Google Sheets",
+      "ngrok",
+    ],
+    results: [
+      "Instant 24/7 customer response times inside WhatsApp, capturing after-hours sales",
+      "Reduced order fulfillment errors by validating item specs and delivery details before order creation",
+      "Eliminated fake receipt fraud and manual screenshot checking through direct Paystack API verification",
+      "Consolidated multi-item purchases into a single checkout link and one-time delivery fee",
+      "Provided real-time visibility across draft, pending, paid, and delivered order states without manual spreadsheet updates",
+    ],
+    futureEnhancements: [
+      {
+        title: "Production WhatsApp Sender & Rich Media Replies",
+        description:
+          "Migrate from the Twilio Sandbox to an approved Meta/Twilio WhatsApp Business sender and send product images directly as native WhatsApp media attachments.",
+      },
+      {
+        title: "Automated Inventory Deduction & Dynamic Fee Tables",
+        description:
+          "Automatically decrement product stock counts upon verified payment and move state/area delivery fee rules from the AI prompt into a dedicated Google Sheets lookup tab.",
+      },
+      {
+        title: "Paystack Webhook Signature Validation & Refunds",
+        description:
+          "Add HMAC-SHA512 Paystack webhook signature verification as an extra security layer and build automated workflows for order cancellations and refunds.",
+      },
+      {
+        title: "Dispatch Tracking & Post-Delivery Reviews",
+        description:
+          "Introduce granular fulfillment stages (such as 'Out for Delivery' with driver assignment) and trigger automated customer feedback requests after delivery.",
+      },
+      {
+        title: "Multilingual Local Support & Database Scaling",
+        description:
+          "Add conversational support for Nigerian Pidgin, Yoruba, and Hausa, and migrate from Google Sheets to PostgreSQL/Supabase with visual analytics for high-volume stores.",
+      },
+    ],
+    // Optional media fields — uncomment and update paths when ready:
+    // coverImage: {
+    //   src: "/images/projects/whatsapp-ai-sales/cover.png",
+    //   alt: "WhatsApp AI Sales and Order Automation system",
+    // },
+     workflowScreenshots: [
+       {
+         src: "/whatsappsalesassistanceworkflow.jpg",
+         alt: "Three connected n8n workflows for WhatsApp AI sales, Paystack verification, and owner ops",
+         caption: "n8n 3-workflow architecture integrating Twilio, Google Gemini, Paystack, and Google Sheets",
+       },
+    ],
+    // architectureDiagram: {
+    //   src: "/images/projects/whatsapp-ai-sales/architecture.png",
+    //   alt: "WhatsApp AI Sales & Order Automation architecture diagram",
+    // },
+    // demoVideo: {
+    //   url: "https://loom.com",
+    //   title: "WhatsApp AI Sales & Order Automation Demo",
+    //   type: "loom",
+    // },
+  },
+
+
   {
     id: "dropflow",
     title: "DropFlow",
@@ -63,10 +184,10 @@ export const projects: Project[] = [
     outcome:
       "A scalable SaaS-ready logistics platform designed to reduce manual work, improve delivery visibility, and create a smoother experience for businesses, riders, and customers.",
     // Optional media fields — uncomment and point to /public/images/projects/dropflow/ when ready:
-    // coverImage: {
-    //   src: "/images/projects/dropflow/cover.png",
-    //   alt: "DropFlow logistics management dashboard",
-    // },
+     coverImage: {
+       src: "/Dropflowpics.jpg",
+      alt: "DropFlow logistics management dashboard",
+    },
     // screenshots: [
     //   {
     //     src: "/images/projects/dropflow/dashboard.png",
@@ -83,7 +204,7 @@ export const projects: Project[] = [
     //   title: "DropFlow Walkthrough",
     //   type: "loom",
     // },
-    // liveUrl: "https://...",
+     liveUrl: "https://pharmaguard-theta.vercel.app",
     // sourceCodeUrl: "https://github.com/...",
   },
 
@@ -126,14 +247,14 @@ export const projects: Project[] = [
     outcome:
       "A scalable SaaS platform that helps pharmacies reduce waste, improve inventory management, and operate more efficiently.",
     // Optional media fields — uncomment and point to /public/images/projects/pharmaguard/ when ready:
-    // coverImage: {
-    //   src: "/images/projects/pharmaguard/cover.png",
-    //   alt: "PharmaGuard pharmacy inventory dashboard",
-    // },
+    coverImage: {
+       src: "/PharmaGuard.jpg",
+      alt: "PharmaGuard pharmacy inventory dashboard",
+     },
     // screenshots: [],
     // architectureDiagram: undefined,
     // demoVideo: undefined,
-    // liveUrl: "https://...",
+     liveUrl: "https://pharmaguard-theta.vercel.app",
     // sourceCodeUrl: "https://github.com/...",
   },
 
@@ -270,4 +391,142 @@ export const projects: Project[] = [
     //   type: "loom",
     // },
   },
+
+    {
+    id: "order-payment-reconciliation",
+    title: "E-Commerce Order & Payment Reconciliation Automation",
+    category: "Workflow Automation",
+    template: "automation",
+    summary:
+      "An automated n8n reconciliation pipeline that cross-checks e-commerce order records against payment gateway transactions to detect revenue leaks, flag discrepancies, and email audit reports to store owners.",
+    introduction:
+      "An automated financial reconciliation workflow built in n8n that extracts store orders and payment gateway records, normalizes transaction data, flags payment anomalies, and delivers actionable discrepancy reports for review. Designed as an early-warning audit tool to surface potential mismatches for human verification rather than serving as standalone proof of fraud.",
+    problem:
+      "E-commerce businesses can lose money through missed payments, duplicate transactions, underpayments, and mismatched order records. Manually checking orders against payment records takes time and makes it harder to spot issues early.",
+    solution:
+      "Built an n8n workflow that pulls order records and payment transactions, normalizes both datasets using JavaScript, matches records by transaction reference, flags potential mismatches, and emails the store owner a structured reconciliation report for investigation.",
+    workflowArchitecture: {
+      overview:
+        "Triggered manually on demand, the workflow fetches order data from Google Sheets and settlement records from a payment provider API, normalizes formats in JavaScript, cross-references transaction IDs to detect anomalies, emails a summary report via Gmail, and logs audit outcomes.",
+      steps: [
+        {
+          step: "Manual Trigger",
+          description:
+            "Initiates an on-demand reconciliation run whenever the store owner or operator wants to audit orders.",
+        },
+        {
+          step: "Get Orders (Google Sheets)",
+          description:
+            "Fetches store order records, totals, and transaction references from the configured Google Sheets ledger.",
+        },
+        {
+          step: "Get Payment Transactions (Payment API)",
+          description:
+            "Retrieves settled and attempted payment transaction records from the payment provider's API.",
+        },
+        {
+          step: "Normalize Order & Payment Data",
+          description:
+            "Standardizes currency amounts, timestamps, and reference IDs using JavaScript so both datasets share a consistent structure.",
+          tools: ["JavaScript Code Node"],
+        },
+        {
+          step: "Match Orders with Payments",
+          description:
+            "Cross-references normalized store orders against gateway transactions using unique transaction reference IDs.",
+          tools: ["JavaScript Matching Logic"],
+        },
+        {
+          step: "Detect Payment Issues",
+          description:
+            "Evaluates matched and unmatched records to flag unpaid orders, underpayments, overpayments, duplicate charges, and orphan payments.",
+          tools: ["JavaScript Reconciliation Rules"],
+        },
+        {
+          step: "Generate Reconciliation Report",
+          description:
+            "Compiles total orders audited, matched totals, and an itemized breakdown of flagged transactions requiring investigation.",
+        },
+        {
+          step: "Send Report to Store Owner (Gmail)",
+          description:
+            "Emails the formatted reconciliation summary and flagged discrepancy list directly to the store owner.",
+        },
+        {
+          step: "Log Results",
+          description:
+            "Records reconciliation outcomes and flagged issues to maintain an ongoing audit trail for review.",
+        },
+      ],
+    },
+    keyFeatures: [
+      "Reference-based order and payment matching",
+      "Unpaid order detection",
+      "Underpayment and overpayment flagging",
+      "Duplicate transaction detection",
+      "Unmatched gateway payment identification",
+      "Automated reconciliation summary report",
+      "Automated Gmail alert delivery",
+      "Configurable data sources and manual execution",
+      "Persistent audit logging for issue tracking",
+    ],
+    technologies: [
+      "n8n",
+      "JavaScript",
+      "Google Sheets",
+      "Payment Provider REST API",
+      "Gmail",
+    ],
+    results: [
+      "Eliminated repetitive manual order-to-payment spreadsheet cross-checking",
+      "Accelerated early detection of missed, partial, and duplicate payments",
+      "Provided store owners with clear visibility into transactions requiring review",
+      "Established a repeatable, auditable foundation for e-commerce financial monitoring",
+    ],
+    futureEnhancements: [
+      {
+        title: "Scheduled Daily Reconciliation",
+        description:
+          "Add a scheduled Cron trigger in n8n to run automated end-of-day reconciliation checks alongside manual execution.",
+      },
+      {
+        title: "Two-Way Sheet Status Sync",
+        description:
+          "Write reconciliation statuses (Matched, Underpaid, Duplicate, Unpaid) directly back to each order row in Google Sheets.",
+      },
+      {
+        title: "Real-Time High-Value Alerts",
+        description:
+          "Integrate Slack or WhatsApp notifications to immediately alert store owners when high-value discrepancies or duplicate charges occur.",
+      },
+      {
+        title: "Multi-Gateway & Storefront Connectors",
+        description:
+          "Extend data ingestion beyond Google Sheets to connect directly with Shopify, WooCommerce, and multiple payment processors.",
+      },
+    ],
+    // Optional media fields — uncomment and point to /public/images/projects/order-payment-reconciliation/ when ready:
+    // coverImage: {
+    //   src: "/images/projects/order-payment-reconciliation/cover.png",
+    //   alt: "E-Commerce Order and Payment Reconciliation n8n workflow",
+    // },
+     workflowScreenshots: [
+       {
+         src: "/reconsilationworkflow.jpg",
+        alt: "n8n workflow nodes for order and payment reconciliation",
+        caption: "n8n reconciliation pipeline connecting Google Sheets, Payment API, and Gmail",
+       },
+     ],
+    // architectureDiagram: {
+    //   src: "/images/projects/order-payment-reconciliation/architecture.png",
+    //   alt: "Order and payment reconciliation architecture diagram",
+    // },
+    // demoVideo: {
+    //   url: "https://www.loom.com/embed/your-video-id",
+    //   title: "Order & Payment Reconciliation Demo",
+    //   type: "loom",
+    // },
+  },
+
 ];
+

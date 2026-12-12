@@ -1,3 +1,5 @@
+// components\projects\project-template\web-development\detailed-template.tsx
+
 import React from "react";
 import { DetailedWebProject } from "../../types/project";
 import {

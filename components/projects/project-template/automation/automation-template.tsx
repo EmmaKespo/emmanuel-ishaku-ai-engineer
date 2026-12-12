@@ -1,3 +1,5 @@
+// components\projects\project-template\automation\automation-template.tsx
+
 import React from "react";
 import { AutomationProject } from "../../types/project";
 import {

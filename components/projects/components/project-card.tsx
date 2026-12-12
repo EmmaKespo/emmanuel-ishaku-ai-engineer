@@ -1,3 +1,4 @@
+// components\projects\components\project-card.tsx
 "use client";
 
 import React from "react";
